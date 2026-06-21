@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Konoba Cesarica — Vodice</title>
+<meta name="description" content="Konoba Cesarica — na rivi u Vodicama od 2008. Plata Cesarica, školjke, salata od hobotnice, tuna steak i lignje s gradela. Pogled na luku, Marinu Vodice i otok Prvić." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<style>
+  :root{
+    --bg:#FAFAF8;
+    --navy:#0A1A35;
+    --teal:#2A9D8F;
+    --amber:#F4A261;
+    --cream:#F0E9DC;
+    --text:#1A1A1A;
+    --white:#ffffff;
+    --muted:#5b6675;
+    --teal-deep:#1f7a70;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-serif:'Cormorant Garamond', serif;
+    --font-body:'Inter', sans-serif;
+    --maxw:1280px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html.lenis,html.lenis body{height:auto;}
+  .lenis.lenis-smooth{scroll-behavior:auto!important;}
+  .lenis.lenis-stopped{overflow:hidden;}
+
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--teal);color:#fff;}
+
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.05;letter-spacing:-.02em;color:var(--navy);}
+  .serif{font-family:var(--font-serif);font-style:italic;font-weight:500;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-body);
+    text-transform:uppercase;
+    letter-spacing:.28em;
+    font-size:11px;
+    font-weight:600;
+    color:var(--teal-deep);
+    display:inline-block;
+  }
+  .section{padding:clamp(70px,11vw,150px) 0;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;width:100%;z-index:200;
+    transition:background .45s var(--ease),box-shadow .45s var(--ease),padding .45s var(--ease);
+    padding:24px 0;
+  }
+  header.solid{
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(10,26,53,.08);
+    padding:14px 0;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{
+    font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing:-.01em;
+    color:#fff;transition:color .45s var(--ease);display:flex;align-items:center;gap:9px;
+  }
+  .logo .dot{color:var(--amber);}
+  header.solid .logo{color:var(--navy);}
+  .nav-links{display:flex;align-items:center;gap:38px;}
+  .nav-links a{
+    font-size:13px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.92);
+    transition:color .3s,opacity .3s;position:relative;
+  }
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--teal);transition:width .35s var(--ease);}
+  .nav-links a:hover::after{width:100%;}
+  header.solid .nav-links a{color:var(--navy);}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--teal);color:#fff;font-family:var(--font-display);font-weight:600;
+    font-size:13.5px;letter-spacing:.01em;padding:13px 24px;border-radius:40px;
+    transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease);
+    box-shadow:0 8px 22px rgba(42,157,143,.32);
+  }
+  .btn:hover{background:var(--amber);transform:translateY(-2px);box-shadow:0 12px 28px rgba(244,162,97,.4);}
+  .btn svg{width:15px;height:15px;}
+
+  .hamb{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0;padding:6px;z-index:210;}
+  .hamb span{width:26px;height:2px;background:#fff;transition:.35s var(--ease);}
+  header.solid .hamb span{background:var(--navy);}
+  .mobile-menu.open ~ header .hamb span{background:var(--navy);}
+
+  /* ---------- MOBILE MENU ---------- */
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--navy);z-index:205;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;
+    transform:translateX(100%);transition:transform .55s var(--ease);
+  }
+  .mobile-menu.open{transform:translateX(0);}
+  .mobile-menu a{color:#fff;font-family:var(--font-display);font-size:28px;font-weight:500;}
+  .mobile-menu .serif{color:var(--amber);font-size:22px;}
+  .mclose{position:absolute;top:26px;right:26px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end;}
+  .hero-slides{position:absolute;inset:0;}
+  .hero-slide{
+    position:absolute;inset:0;background-size:cover;background-position:center;
+    opacity:0;transition:opacity 1.6s var(--ease);
+    transform:scale(1.04);
+  }
+  .hero-slide.active{opacity:1;animation:kenburns 9s ease-out forwards;}
+  @keyframes kenburns{from{transform:scale(1.04);}to{transform:scale(1.16);}}
+  .hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,26,53,.28) 0%,rgba(10,26,53,.05) 38%,rgba(10,26,53,.10) 62%,rgba(10,26,53,.55) 100%);
+  }
+  .hero-content{position:relative;z-index:3;width:100%;padding-bottom:clamp(56px,9vw,110px);}
+  .hero-sub-top{color:#fff;margin-bottom:18px;}
+  .hero-sub-top .eyebrow{color:#fff;opacity:.92;}
+  .hero h1{
+    color:#fff;font-weight:700;
+    font-size:clamp(54px,10.5vw,138px);
+    line-height:.94;letter-spacing:-.035em;
+    text-shadow:0 4px 40px rgba(10,26,53,.3);
+  }
+  .hero h1 .ln{display:block;overflow:hidden;}
+  .hero h1 .ln span{display:block;}
+  .hero-tagline{
+    color:#fff;font-family:var(--font-serif);font-style:italic;font-weight:500;
+    font-size:clamp(20px,3vw,30px);margin-top:22px;opacity:.96;
+    letter-spacing:.01em;
+  }
+  .hero-tagline .sep{color:var(--amber);font-style:normal;margin:0 10px;}
+  .scroll-ind{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:4;
+    color:#fff;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.85;
+  }
+  .scroll-ind .line{width:1px;height:46px;background:rgba(255,255,255,.6);position:relative;overflow:hidden;}
+  .scroll-ind .line::after{content:"";position:absolute;top:-46px;left:0;width:100%;height:46px;background:var(--amber);animation:scrolldn 2.2s var(--ease) infinite;}
+  @keyframes scrolldn{0%{top:-46px;}60%,100%{top:46px;}}
+
+  /* ---------- INTRO ---------- */
+  .intro{text-align:center;background:var(--bg);}
+  .intro .eyebrow{margin-bottom:26px;}
+  .intro p{
+    font-family:var(--font-serif);font-style:italic;font-weight:500;
+    font-size:clamp(24px,3.8vw,42px);line-height:1.3;color:var(--navy);
+    max-width:920px;margin:0 auto;letter-spacing:.005em;
+  }
+  .intro p em{font-style:normal;color:var(--teal);}
+
+  /* ---------- PONUDA CARDS ---------- */
+  .ponuda{background:var(--bg);}
+  .sec-head{margin-bottom:54px;}
+  .sec-head .eyebrow{margin-bottom:16px;}
+  .sec-head h2{font-size:clamp(34px,5.4vw,68px);}
+  .sec-head .lead{color:var(--muted);max-width:520px;margin-top:16px;font-size:16px;}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .card{
+    background:#fff;border-radius:20px;overflow:hidden;
+    box-shadow:0 14px 40px rgba(10,26,53,.07);
+    transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+  }
+  .card:hover{transform:translateY(-8px);box-shadow:0 26px 60px rgba(10,26,53,.13);}
+  .card-img{height:280px;overflow:hidden;position:relative;}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+  .card:hover .card-img img{transform:scale(1.08);}
+  .card-num{position:absolute;top:16px;left:18px;color:#fff;font-family:var(--font-display);font-weight:700;font-size:14px;background:rgba(10,26,53,.4);backdrop-filter:blur(6px);padding:5px 13px;border-radius:30px;letter-spacing:.05em;}
+  .card-body{padding:28px 26px 32px;}
+  .card-body h3{font-size:25px;margin-bottom:10px;}
+  .card-body p{color:var(--muted);font-size:15px;}
+  .card-body .tag{color:var(--teal-deep);font-size:11px;text-transform:uppercase;letter-spacing:.22em;font-weight:600;display:block;margin-bottom:13px;}
+
+  /* ---------- MENU PREVIEW ---------- */
+  .menu{background:var(--cream);}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 64px;margin-top:48px;}
+  .menu-col h4{font-family:var(--font-display);font-size:14px;text-transform:uppercase;letter-spacing:.18em;color:var(--teal-deep);margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid rgba(10,26,53,.12);}
+  .menu-item{display:flex;flex-direction:column;padding:16px 0;border-bottom:1px solid rgba(10,26,53,.07);}
+  .menu-item .name{font-family:var(--font-display);font-weight:500;font-size:18px;color:var(--navy);margin-bottom:3px;}
+  .menu-item .desc{color:var(--muted);font-size:14px;}
+  .menu-note{text-align:center;margin-top:46px;}
+  .menu-note .serif{font-size:23px;color:var(--navy);}
+
+  /* ---------- UZ MORE ---------- */
+  .more{background:var(--navy);color:#fff;position:relative;overflow:hidden;}
+  .more .wrap{position:relative;z-index:2;}
+  .more-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;}
+  .more h2{color:#fff;font-size:clamp(32px,5vw,60px);margin-bottom:24px;}
+  .more .eyebrow{color:var(--amber);margin-bottom:18px;}
+  .more p{color:rgba(255,255,255,.82);font-size:16.5px;margin-bottom:18px;max-width:520px;}
+  .more p .serif{color:var(--amber);font-size:19px;}
+  .more-feats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;}
+  .feat{display:flex;align-items:center;gap:10px;font-size:13.5px;color:rgba(255,255,255,.9);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:10px 18px;border-radius:40px;}
+  .feat .ico{color:var(--teal);font-size:16px;}
+  .more-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px;}
+  .more-imgs img{border-radius:16px;width:100%;height:100%;object-fit:cover;}
+  .more-imgs .tall{grid-row:span 2;height:100%;min-height:380px;}
+  .more-imgs .sq{height:183px;}
+
+  /* ---------- GALERIJA ---------- */
+  .gallery{background:var(--bg);overflow:hidden;}
+  .gallery .wrap{overflow:visible;}
+  .gal-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:42px;flex-wrap:wrap;gap:20px;}
+  .gal-hint{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;}
+  .gal-hint svg{width:30px;}
+  .swiper{overflow:visible;}
+  .swiper-slide{width:clamp(280px,42vw,520px);}
+  .gal-slide{border-radius:18px;overflow:hidden;height:clamp(330px,46vw,500px);position:relative;cursor:grab;box-shadow:0 16px 40px rgba(10,26,53,.1);}
+  .gal-slide img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease);}
+  .gal-slide:active{cursor:grabbing;}
+  .gal-slide .cap{position:absolute;left:18px;bottom:16px;color:#fff;font-family:var(--font-serif);font-style:italic;font-size:19px;text-shadow:0 2px 14px rgba(0,0,0,.5);z-index:2;}
+  .gal-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,26,53,.5),transparent 45%);}
+
+  /* ---------- REZERVACIJE ---------- */
+  .reserve{background:var(--teal);color:#fff;position:relative;overflow:hidden;}
+  .reserve::before{content:"🌊";position:absolute;font-size:340px;opacity:.06;right:-30px;bottom:-90px;line-height:1;}
+  .reserve .wrap{position:relative;z-index:2;}
+  .reserve-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;}
+  .reserve .eyebrow{color:rgba(255,255,255,.85);margin-bottom:18px;}
+  .reserve h2{color:#fff;font-size:clamp(34px,5.2vw,64px);margin-bottom:22px;line-height:1.02;}
+  .reserve p{color:rgba(255,255,255,.92);font-size:16.5px;margin-bottom:30px;max-width:460px;}
+  .reserve .btn-lg{background:#fff;color:var(--teal-deep);font-size:16px;padding:18px 34px;box-shadow:0 14px 36px rgba(10,26,53,.25);}
+  .reserve .btn-lg:hover{background:var(--amber);color:#fff;}
+  .info-box{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:34px 32px;backdrop-filter:blur(6px);}
+  .info-box h4{color:#fff;font-size:15px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:22px;font-weight:600;}
+  .info-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px;}
+  .info-row:last-child{border-bottom:0;}
+  .info-row .d{color:rgba(255,255,255,.82);}
+  .info-row .v{font-weight:600;}
+  .info-contact{margin-top:24px;display:flex;flex-direction:column;gap:10px;font-size:15.5px;}
+  .info-contact a{display:flex;align-items:center;gap:12px;font-weight:500;transition:opacity .3s;}
+  .info-contact a:hover{opacity:.75;}
+  .info-contact .ico{color:#fff;width:20px;}
+
+  /* ---------- LOKACIJA ---------- */
+  .location{background:var(--bg);}
+  .loc-head{text-align:center;margin-bottom:46px;}
+  .loc-head .eyebrow{margin-bottom:14px;}
+  .loc-head h2{font-size:clamp(32px,5vw,60px);}
+  .loc-head p{color:var(--muted);margin-top:14px;}
+  .map-wrap{border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(10,26,53,.12);height:480px;}
+  .map-wrap iframe{width:100%;height:100%;border:0;filter:saturate(1.05);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy);color:#fff;padding:74px 0 40px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:54px;}
+  .foot-logo{font-family:var(--font-display);font-weight:700;font-size:26px;margin-bottom:18px;}
+  .foot-logo .dot{color:var(--amber);}
+  footer p{color:rgba(255,255,255,.7);font-size:15px;max-width:340px;}
+  .foot-col h5{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--amber);margin-bottom:20px;font-weight:600;}
+  .foot-col a,.foot-col span{display:block;color:rgba(255,255,255,.75);font-size:15px;margin-bottom:12px;transition:color .3s;}
+  .foot-col a:hover{color:#fff;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:rgba(255,255,255,.55);font-size:13px;}
+  .foot-bottom .serif{color:var(--amber);font-size:16px;}
+
+  /* ---------- STICKY BOTTOM BAR (mobile) ---------- */
+  .mobile-bar{
+    position:fixed;bottom:0;left:0;width:100%;z-index:150;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+    box-shadow:0 -2px 20px rgba(10,26,53,.12);
+    padding:12px 18px;display:none;align-items:center;justify-content:space-between;gap:14px;
+    transform:translateY(120%);transition:transform .45s var(--ease);
+  }
+  .mobile-bar.show{transform:translateY(0);}
+  .mobile-bar .mb-info{font-size:12px;color:var(--muted);line-height:1.3;}
+  .mobile-bar .mb-info strong{display:block;color:var(--navy);font-family:var(--font-display);font-size:14px;}
+  .mobile-bar .btn{flex-shrink:0;padding:12px 22px;}
+
+  /* ---------- REVEAL ---------- */
+  [data-reveal]{opacity:0;transform:translateY(34px);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .more-grid,.reserve-grid{grid-template-columns:1fr;gap:40px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:760px){
+    .nav-links,.nav .btn{display:none;}
+    .hamb{display:flex;}
+    .cards{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:1fr;gap:0 0;}
+    .more-imgs{grid-template-columns:1fr 1fr;}
+    .more-imgs .tall{min-height:240px;}
+    .foot-grid{grid-template-columns:1fr;}
+    .mobile-bar{display:flex;}
+    body{padding-bottom:72px;}
+    .reserve::before{font-size:200px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important;}
+    .hero-slide.active{animation:none;transform:scale(1);}
+    [data-reveal]{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<nav class="mobile-menu" id="mobileMenu">
+  <button class="mclose" id="mClose" aria-label="Zatvori">&times;</button>
+  <a href="#ponuda" data-mlink>Ponuda</a>
+  <a href="#menu" data-mlink>Jelovnik</a>
+  <a href="#more" data-mlink>Uz more</a>
+  <a href="#galerija" data-mlink>Galerija</a>
+  <a href="#rezervacije" data-mlink>Rezervacije</a>
+  <a href="#lokacija" data-mlink>Lokacija</a>
+  <a class="serif" href="tel:+385992223889">+385 99 222 3889</a>
+</nav>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#" class="logo">Konoba Cesarica<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="#ponuda">Ponuda</a>
+      <a href="#menu">Jelovnik</a>
+      <a href="#more">Uz more</a>
+      <a href="#galerija">Galerija</a>
+      <a href="#lokacija">Lokacija</a>
+    </div>
+    <a class="btn" href="tel:+385992223889">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Rezerviraj stol
+    </a>
+    <button class="hamb" id="hamb" aria-label="Izbornik"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="background-image:url('https://loremflickr.com/1920/1280/harbor,marina?lock=11')"></div>
+    <div class="hero-slide" style="background-image:url('https://loremflickr.com/1920/1280/adriatic,coast?lock=22')"></div>
+    <div class="hero-slide" style="background-image:url('https://loremflickr.com/1920/1280/sunset,sea?lock=33')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="hero-sub-top"><span class="eyebrow">Vodice · na rivi od 2008.</span></div>
+      <h1>
+        <span class="ln"><span class="hw">Riva.</span></span>
+        <span class="ln"><span class="hw">More.</span></span>
+        <span class="ln"><span class="hw">Cesarica.</span></span>
+      </h1>
+      <p class="hero-tagline">Vodice <span class="sep">·</span> pogled na Prvić</p>
+    </div>
+  </div>
+  <div class="scroll-ind"><span>Istraži</span><span class="line"></span></div>
+</section>
+
+<!-- INTRO -->
+<section class="section intro">
+  <div class="wrap" data-reveal>
+    <span class="eyebrow">Dobrodošli</span>
+    <p>Konoba na vodičkoj rivi s pogledom na luku i otok Prvić — kuhamo more <em>onako kako ovaj kraj kuha od 2008.</em></p>
+  </div>
+</section>
+
+<!-- PONUDA -->
+<section class="section ponuda" id="ponuda">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Ponuda</span>
+      <h2>Plodovi mora,<br>s gradela i iz mreže</h2>
+      <p class="lead">Svježa riba, školjke i potpisne plate — pripremljeni jednostavno, da more ostane glavni okus.</p>
+    </div>
+    <div class="cards">
+      <article class="card" data-reveal>
+        <div class="card-img">
+          <span class="card-num">01</span>
+          <img loading="lazy" src="https://loremflickr.com/800/700/seafood,platter?lock=41" alt="Plata Cesarica" />
+        </div>
+        <div class="card-body">
+          <span class="tag">Potpis kuće</span>
+          <h3>Plata Cesarica</h3>
+          <p>Velika plata plodova mora za podijeliti — riba, školjke, lignje i rakovi s gradela, za stolom uz more.</p>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <div class="card-img">
+          <span class="card-num">02</span>
+          <img loading="lazy" src="https://loremflickr.com/800/700/mussels?lock=52" alt="Školjke" />
+        </div>
+        <div class="card-body">
+          <span class="tag">Iz Jadrana</span>
+          <h3>Školjke na buzaru</h3>
+          <p>Dagnje i kunjke u mirisnom umaku od bijelog vina, češnjaka i peršina — uz domaći kruh.</p>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <div class="card-img">
+          <span class="card-num">03</span>
+          <img loading="lazy" src="https://loremflickr.com/800/700/tuna,steak?lock=63" alt="Tuna steak" />
+        </div>
+        <div class="card-body">
+          <span class="tag">S gradela</span>
+          <h3>Tuna steak</h3>
+          <p>Komad svježe tune kratko pečen na gradelama, sočan u sredini — uz povrće sezone i maslinovo ulje.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU PREVIEW -->
+<section class="section menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Jelovnik</span>
+      <h2>Iz mora i s brda</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-col" data-reveal>
+        <h4>More</h4>
+        <div class="menu-item"><span class="name">Plata Cesarica</span><span class="desc">Potpisna plata plodova mora za dvoje ili više</span></div>
+        <div class="menu-item"><span class="name">Školjke na buzaru</span><span class="desc">Dagnje i kunjke, bijelo vino, češnjak, peršin</span></div>
+        <div class="menu-item"><span class="name">Salata od hobotnice</span><span class="desc">Hobotnica, krumpir, kapari, maslinovo ulje</span></div>
+        <div class="menu-item"><span class="name">Lignje s gradela</span><span class="desc">Svježe lignje, blitva s krumpirom</span></div>
+        <div class="menu-item"><span class="name">Tuna steak</span><span class="desc">Pečena tuna, povrće sezone</span></div>
+      </div>
+      <div class="menu-col" data-reveal>
+        <h4>Uz to</h4>
+        <div class="menu-item"><span class="name">Riba dana s gradela</span><span class="desc">Po dnevnom ulovu, blitva, maslinovo ulje</span></div>
+        <div class="menu-item"><span class="name">Crni rižot</span><span class="desc">Sipa, domaća priprema</span></div>
+        <div class="menu-item"><span class="name">Domaća pašta s plodovima mora</span><span class="desc">Sezonski plodovi mora, lagani umak</span></div>
+        <div class="menu-item"><span class="name">Vrhunska vina</span><span class="desc">Dalmatinske i hrvatske etikete, na čaše</span></div>
+        <div class="menu-item"><span class="name">Prošek</span><span class="desc">Domaći desertni klasik za kraj</span></div>
+      </div>
+    </div>
+    <div class="menu-note" data-reveal>
+      <span class="serif">Jelovnik se mijenja s ulovom i sezonom — pitajte za ponudu dana.</span>
+    </div>
+  </div>
+</section>
+
+<!-- UZ MORE -->
+<section class="section more" id="more">
+  <div class="wrap">
+    <div class="more-grid">
+      <div data-reveal>
+        <span class="eyebrow">Uz more</span>
+        <h2>Stol na rivi,<br>pogled na Prvić</h2>
+        <p>Konoba Cesarica sjedi na samoj vodičkoj rivi, u centru mjesta. Pred vama je luka, jedra Marine Vodice i obris otoka Prvića na pučini.</p>
+        <p><span class="serif">Najbolji stol je onaj uz vodu — kad sunce padne nad Prvić.</span></p>
+        <div class="more-feats">
+          <span class="feat"><span class="ico">⚓</span> Vodička riva</span>
+          <span class="feat"><span class="ico">🛥</span> Marina Vodice</span>
+          <span class="feat"><span class="ico">🏝</span> Pogled na Prvić</span>
+          <span class="feat"><span class="ico">🌅</span> Zalazak nad pučinom</span>
+        </div>
+      </div>
+      <div class="more-imgs" data-reveal>
+        <img class="tall" loading="lazy" src="https://loremflickr.com/700/900/harbor,marina?lock=71" alt="Vodička luka i marina" />
+        <img class="sq" loading="lazy" src="https://loremflickr.com/600/400/adriatic,coast?lock=72" alt="Jadranska obala" />
+        <img class="sq" loading="lazy" src="https://loremflickr.com/600/400/sunset,sea?lock=73" alt="Zalazak nad morem" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIJA -->
+<section class="section gallery" id="galerija">
+  <div class="wrap">
+    <div class="gal-head" data-reveal>
+      <div>
+        <span class="eyebrow">Galerija</span>
+        <h2 style="font-size:clamp(32px,5vw,60px);margin-top:14px;">Trenuci uz vodu</h2>
+      </div>
+      <div class="gal-hint">
+        Povucite
+        <svg viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="2" y1="12" x2="56" y2="12"/><polyline points="48,5 56,12 48,19"/><polyline points="12,5 4,12 12,19"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="swiper" id="galSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><div class="gal-slide"><span class="cap">Riva i luka</span><img loading="lazy" src="https://loremflickr.com/900/700/harbor,marina?lock=81" alt="Riva i luka"/></div></div>
+        <div class="swiper-slide"><div class="gal-slide"><span class="cap">Plata Cesarica</span><img loading="lazy" src="https://loremflickr.com/900/700/seafood,platter?lock=82" alt="Plata Cesarica"/></div></div>
+        <div class="swiper-slide"><div class="gal-slide"><span class="cap">Školjke na buzaru</span><img loading="lazy" src="https://loremflickr.com/900/700/mussels?lock=83" alt="Školjke"/></div></div>
+        <div class="swiper-slide"><div class="gal-slide"><span class="cap">Marina Vodice</span><img loading="lazy" src="https://loremflickr.com/900/700/adriatic,coast?lock=84" alt="Marina Vodice"/></div></div>
+        <div class="swiper-slide"><div class="gal-slide"><span class="cap">Tuna s gradela</span><img loading="lazy" src="https://loremflickr.com/900/700/tuna,steak?lock=85" alt="Tuna steak"/></div></div>
+        <div class="swiper-slide"><div class="gal-slide"><span class="cap">Zalazak nad Prvićem</span><img loading="lazy" src="https://loremflickr.com/900/700/sunset,sea?lock=86" alt="Zalazak"/></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REZERVACIJE -->
+<section class="section reserve" id="rezervacije">
+  <div class="wrap">
+    <div class="reserve-grid">
+      <div data-reveal>
+        <span class="eyebrow">Rezervacije</span>
+        <h2>Rezervirajte stol uz more</h2>
+        <p>Za stol na rivi nazovite nas — preporučujemo rezervaciju, osobito u sezoni i za zalaska sunca. Rado ćemo vam pronaći najbolje mjesto uz vodu.</p>
+        <a class="btn btn-lg" href="tel:+385992223889">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Rezerviraj stol
+        </a>
+      </div>
+      <div class="info-box" data-reveal>
+        <h4>Radno vrijeme</h4>
+        <div class="info-row"><span class="d">Ponedjeljak – Nedjelja</span><span class="v">11:00 – 24:00</span></div>
+        <div class="info-row"><span class="d">Kuhinja</span><span class="v">12:00 – 23:00</span></div>
+        <div class="info-row"><span class="d">Sezona</span><span class="v">Travanj – Listopad</span></div>
+        <div class="info-contact">
+          <a href="tel:+385992223889"><span class="ico">📞</span> +385 99 222 3889</a>
+          <a href="mailto:info@cesarica-vodice.com"><span class="ico">✉️</span> info@cesarica-vodice.com</a>
+          <a href="https://maps.google.com/?q=Konoba+Cesarica+Vodice" target="_blank" rel="noopener"><span class="ico">📍</span> Obala Ive Juričev Cota, Vodice</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOKACIJA -->
+<section class="section location" id="lokacija">
+  <div class="wrap">
+    <div class="loc-head" data-reveal>
+      <span class="eyebrow">Lokacija</span>
+      <h2>Na vodičkoj rivi</h2>
+      <p>Obala Ive Juričev Cota, 22211 Vodice — u centru Vodica, na samoj obali.</p>
+    </div>
+    <div class="map-wrap" data-reveal>
+      <iframe
+        title="Konoba Cesarica Vodice — karta"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Konoba%20Cesarica%20Vodice%2C%20Obala%20Ive%20Juri%C4%8Dev%20Cota%2C%2022211%20Vodice&output=embed">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Konoba Cesarica<span class="dot">.</span></div>
+        <p>Riba iz Jadrana, stol na rivi i pogled na Prvić. Na vodičkoj obali od 2008.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Kontakt</h5>
+        <a href="tel:+385992223889">+385 99 222 3889</a>
+        <a href="mailto:info@cesarica-vodice.com">info@cesarica-vodice.com</a>
+        <span>Obala Ive Juričev Cota</span>
+        <span>22211 Vodice, Hrvatska</span>
+      </div>
+      <div class="foot-col">
+        <h5>Stranica</h5>
+        <a href="#ponuda">Ponuda</a>
+        <a href="#menu">Jelovnik</a>
+        <a href="#more">Uz more</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#lokacija">Lokacija</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Konoba Cesarica, Vodice. Sva prava pridržana.</span>
+      <span class="serif">Riva. More. Cesarica.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE BAR -->
+<div class="mobile-bar" id="mobileBar">
+  <div class="mb-info"><strong>Konoba Cesarica</strong>Stol uz more · Vodice</div>
+  <a class="btn" href="tel:+385992223889">Rezerviraj stol</a>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- HERO KEN BURNS SLIDESHOW ---- */
+  const slides = document.querySelectorAll('.hero-slide');
+  if(slides.length && !reduce){
+    let i = 0;
+    setInterval(()=>{
+      slides[i].classList.remove('active');
+      i = (i+1) % slides.length;
+      slides[i].classList.add('active');
+    }, 5500);
+  }
+
+  /* ---- HEADER SOLID + MOBILE BAR ---- */
+  const header = document.getElementById('header');
+  const mobileBar = document.getElementById('mobileBar');
+  function onScroll(){
+    const y = window.scrollY;
+    header.classList.toggle('solid', y > 100);
+    mobileBar.classList.toggle('show', y > 600);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---- MOBILE MENU ---- */
+  const mm = document.getElementById('mobileMenu');
+  document.getElementById('hamb').addEventListener('click', ()=>mm.classList.add('open'));
+  document.getElementById('mClose').addEventListener('click', ()=>mm.classList.remove('open'));
+  document.querySelectorAll('[data-mlink]').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+  /* ---- SWIPER GALLERY ---- */
+  new Swiper('#galSwiper', {
+    slidesPerView:'auto',
+    spaceBetween:22,
+    grabCursor:true,
+    freeMode:{enabled:true, momentum:true, momentumRatio:0.6},
+    mousewheel:{forceToAxis:true},
+    breakpoints:{ 760:{spaceBetween:26} }
+  });
+
+  /* ---- LENIS + GSAP ---- */
+  if(typeof Lenis !== 'undefined' && !reduce){
+    const lenis = new Lenis({
+      duration:1.2,
+      easing:t=>Math.min(1, 1.001 - Math.pow(2, -10*t)),
+      smoothWheel:true
+    });
+    if(window.gsap){
+      gsap.ticker.add(time=>lenis.raf(time*1000));
+      gsap.ticker.lagSmoothing(0);
+      lenis.on('scroll', ()=>{ if(window.ScrollTrigger) ScrollTrigger.update(); });
+    } else {
+      function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+      requestAnimationFrame(raf);
+    }
+    /* anchor smooth scroll */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){
+          const t = document.querySelector(id);
+          if(t){ e.preventDefault(); lenis.scrollTo(t, {offset:-70}); }
+        }
+      });
+    });
+  }
+
+  /* ---- GSAP ANIMATIONS ---- */
+  if(window.gsap && window.ScrollTrigger && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* hero headline slide-up */
+    gsap.set('.hero .hw',{yPercent:115});
+    gsap.to('.hero .hw',{yPercent:0,duration:1.1,stagger:0.13,ease:'power4.out',delay:0.35});
+    gsap.from('.hero-sub-top',{opacity:0,y:18,duration:1,delay:0.2,ease:'power3.out'});
+    gsap.from('.hero-tagline',{opacity:0,y:18,duration:1,delay:0.95,ease:'power3.out'});
+
+    /* section reveals */
+    gsap.utils.toArray('[data-reveal]').forEach(el=>{
+      gsap.to(el,{
+        opacity:1,y:0,duration:0.9,ease:'power3.out',
+        scrollTrigger:{trigger:el,start:'top 85%'}
+      });
+    });
+  } else {
+    /* reduced motion: show everything */
+    document.querySelectorAll('[data-reveal]').forEach(el=>{el.style.opacity=1;el.style.transform='none';});
+    document.querySelectorAll('.hero .hw').forEach(el=>el.style.transform='none');
+  }
+})();
+</script>
+</body>
+</html>
